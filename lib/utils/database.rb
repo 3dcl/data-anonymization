@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'active_record'
-require 'composite_primary_keys'
 require 'logger'
 
 module DataAnon
@@ -32,7 +31,7 @@ module DataAnon
         database.const_set(klass_name, Class.new(database) do
                                          self.table_name = table_name
                                          if primary_keys.length > 1
-                                           self.primary_keys = primary_keys
+                                           self.primary_key = primary_keys
                                          end
                                          if primary_keys.length == 1
                                            self.primary_key = primary_keys[0]
